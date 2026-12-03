@@ -8,6 +8,11 @@ export { getConfig, loadWorkflow } from './utils/test-data.js';
 export { StepRunner } from './utils/workflow-step-runners.js';
 export { WorkflowState } from './workflow-state.js';
 export { saidify, saidifyFile } from './utils/saidify.js';
+export {
+  buildCredentials,
+  getIdentifierData,
+  getAgentSecret,
+} from './utils/handle-json-config.js';
 
 export default {
   WorkflowRunner,

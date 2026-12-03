@@ -683,7 +683,8 @@ export async function getRootOfTrust(
     .identifiers()
     .get(rootOfTrustIdentifierName);
 
-  const oobi = await client.oobis().get(rootOfTrustIdentifierName);
+  // Agent-role OOBI carries the delegator seal the verifier needs
+  const oobi = await client.oobis().get(rootOfTrustIdentifierName, 'agent');
   let oobiUrl = oobi.oobis[0];
   console.log(`Root of trust OOBI: ${oobiUrl}`);
   const url = new URL(oobiUrl);
